@@ -13,7 +13,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab }) => {
   const navLinks: { label: string; tab: PageTab }[] = [
     { label: "Overview", tab: "overview" },
     { label: "Subprojects", tab: "subprojects" },
-    { label: "Consortium", tab: "consortium" },
+    { label: "Talent", tab: "consortium" },
     { label: "Publications", tab: "publications" },
     { label: "News", tab: "news" },
     { label: "Equipment", tab: "equipment" },
