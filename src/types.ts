@@ -90,7 +90,7 @@ export interface NewsItem {
   date: string;
   title: string;
   summary: string;
-  category: 'Milestone' | 'Meeting' | 'Publication' | 'Event';
+  category: 'Milestone' | 'Meeting' | 'Publication' | 'Event' | 'Talent';
   subproject?: SubprojectId;
   badgeColor?: string;
   linkUrl?: string;

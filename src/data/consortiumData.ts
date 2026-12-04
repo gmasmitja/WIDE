@@ -630,11 +630,22 @@ export const publications: Publication[] = [
 export const newsItems: NewsItem[] = [
   {
     id: "news-kickoff",
-    date: "Upcoming · September 2026",
+    date: "January 2027",
     title: "WIDE Consortium Official Kick-Off Meeting (Coming Soon)",
-    summary: "Principal investigators and research teams from UPC, IREC, UB, and CL-UPM will convene in the upcoming Kick-Off Meeting scheduled for September to officially launch the coordinated project and coordinate technical workflows across all subprojects.",
+    summary: "Principal investigators and research teams from UPC, IREC, UB, and CL-UPM will convene in the upcoming Kick-Off Meeting scheduled for January to officially launch the coordinated project and coordinate technical workflows across all subprojects.",
     category: "Meeting",
     badgeColor: "#4F46E5"
+  },
+  {
+    id: "news-predoctoral-grant-2026",
+    date: "30/10/2026",
+    title: "Predoctoral Training Grant Awarded Linked to WIDE (PID2025)",
+    summary: "A new 4-year predoctoral fellowship has been awarded under the 2026 Doctoral Training Grants call (AEI / ESF+) associated with the WIDE coordinated project (PID2025) and hosted at UPC. Prospective PhD candidates interested in wide-bandgap optoelectronic materials and clean energy devices are invited to consult the official call and resolution details.",
+    category: "Talent",
+    subproject: "sp1",
+    badgeColor: "#0F766E",
+    linkUrl: "https://talenthub.upc.edu/en/jobs/r1/ajuts-formacio-de-doctors-2026/doctoral-training-grants-2026",
+    linkText: "Official Call & Resolution"
   },
   {
     id: "news-provisional-resolution",
