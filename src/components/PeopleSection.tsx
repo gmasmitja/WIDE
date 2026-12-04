@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { teamMembers, participatingMembers, subprojects } from '../data/consortiumData';
+import { teamMembers, participatingMembers, openFellowships, subprojects } from '../data/consortiumData';
 import { SubprojectId, ParticipatingMember, TeamMember } from '../types';
-import { Mail, Users, Award, Globe, GraduationCap, Wrench, Sparkles, Building2, UserPlus, Briefcase } from 'lucide-react';
+import { Mail, Users, Award, Globe, GraduationCap, Wrench, Sparkles, Building2, UserPlus, Briefcase, ExternalLink } from 'lucide-react';
 
 interface PeopleSectionProps {}
 
@@ -15,6 +15,10 @@ export const PeopleSection: React.FC<PeopleSectionProps> = () => {
   const displayedSubprojects = selectedFilter === 'all'
     ? subprojects
     : subprojects.filter(sp => sp.id === selectedFilter);
+
+  const filteredFellowships = selectedFilter === 'all'
+    ? openFellowships
+    : openFellowships.filter(f => f.subproject === selectedFilter);
 
   const getSubprojectBadge = (spId: SubprojectId) => {
     const sp = subprojects.find(s => s.id === spId);
@@ -321,6 +325,73 @@ export const PeopleSection: React.FC<PeopleSectionProps> = () => {
             );
           })}
         </div>
+
+        {/* 3. ASSOCIATED PREDOCTORAL FELLOWSHIPS & TRAINING GRANTS */}
+        {filteredFellowships.length > 0 && (
+          <div className="mt-14 space-y-6">
+            <div>
+              <div className="flex items-center gap-3 mb-2">
+                <div className="w-8 h-8 rounded-lg bg-teal-100 border border-teal-200 flex items-center justify-center text-teal-800">
+                  <GraduationCap className="w-4 h-4" />
+                </div>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                  Associated Predoctoral Fellowships &amp; Training Grants
+                </h3>
+              </div>
+              <p className="text-xs text-slate-500 font-medium ml-11">
+                Separately funded doctoral training contracts associated with the PID2025 project and hosted by consortium institutions.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              {filteredFellowships.map((fellowship) => (
+                <div
+                  key={fellowship.id}
+                  className="bg-white rounded-2xl border border-teal-200 p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+                >
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {getSubprojectBadge(fellowship.subproject)}
+                      <span
+                        className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border inline-flex items-center gap-1 ${getCategoryBadgeClass(fellowship.category)}`}
+                      >
+                        {getCategoryIcon(fellowship.category)}
+                        <span>{fellowship.category}</span>
+                      </span>
+                      <span className="text-xs font-mono font-bold text-teal-800">
+                        {fellowship.grantTitle} · PID2025
+                      </span>
+                    </div>
+
+                    <h4 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                      {fellowship.awardeeName || fellowship.pendingTitle}
+                    </h4>
+
+                    <div className="text-xs font-semibold text-slate-700">
+                      {fellowship.subtitle}
+                    </div>
+
+                    <p className="text-xs text-slate-600 leading-relaxed max-w-3xl">
+                      {fellowship.awardeeDetails || fellowship.description}
+                    </p>
+                  </div>
+
+                  <div className="shrink-0">
+                    <a
+                      href={fellowship.callUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-bold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+                    >
+                      <span>{fellowship.callLabel}</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
       </div>
     </section>

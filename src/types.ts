@@ -58,6 +58,20 @@ export interface ParticipatingMember {
   avatarInitials?: string;
 }
 
+export interface OpenFellowship {
+  id: string;
+  subproject: SubprojectId;
+  category: ParticipatingMember['category'];
+  grantTitle: string;
+  subtitle: string;
+  pendingTitle: string;
+  description: string;
+  callUrl: string;
+  callLabel: string;
+  awardeeName?: string;
+  awardeeDetails?: string;
+}
+
 export interface TeamMember {
   id: string;
   name: string;

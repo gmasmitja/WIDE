@@ -1,4 +1,4 @@
-import { Subproject, Institution, TeamMember, ParticipatingMember, Publication, NewsItem, Equipment, SemiconductorMaterial, GrantInfo } from '../types';
+import { Subproject, Institution, TeamMember, ParticipatingMember, OpenFellowship, Publication, NewsItem, Equipment, SemiconductorMaterial, GrantInfo } from '../types';
 
 export const grantInfo: GrantInfo = {
   projectAcronym: "WIDE",
@@ -595,25 +595,40 @@ export const participatingMembers: ParticipatingMember[] = [
   }
 ];
 
+export const openFellowships: OpenFellowship[] = [
+  {
+    id: "upc-fellowship-pid2025",
+    subproject: "sp1",
+    category: "Planned Recruitments",
+    grantTitle: "Doctoral Training Grant",
+    subtitle: "Pre-doctoral contract under PID2025 project (AEI / ESF+)",
+    pendingTitle: "Open Position — Selection Pending (Feb 2027)",
+    description: "4-year predoctoral fellowship hosted at the Electronic Engineering Department (UPC) for research on wide-bandgap optoelectronic devices within WIDE. Candidate selection details will be published here once resolved.",
+    callUrl: "https://talenthub.upc.edu/en/jobs/r1/ajuts-formacio-de-doctors-2026/doctoral-training-grants-2026",
+    callLabel: "Official Call & Resolution"
+  }
+];
+
 export const publications: Publication[] = [
   {
     id: "pub-article-1",
     year: 2026,
-    title: "[Article Title / Forthcoming Scientific Paper]",
-    authors: "Author 1, Author 2, Author 3, et al. (WIDE Consortium)",
-    venue: "Journal Name / Scientific Review (In Preparation / Under Review)",
+    title: "Vanadium-Doped Zinc Oxide via Atomic Layer Deposition: An Indium-Free Route to High-Performance TCOs",
+    authors: "Pau Estarlich, Gustavo Álvarez-Suárez, José Miguel Asensi, Sergi Plana-Ruiz, Cibrán López, Claudio Cazorla, Edgardo Saucedo, Joaquim Puigdollers, Cristóbal Voz, Gerard Masmitjà",
+    venue: "Advanced Functional Materials (November 2026)",
     type: "journal",
-    doi: "10.xxxx/journal.wide.2026.xxxxx",
+    doi: "10.1002/adfm.79846",
+    url: "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79846",
     highlight: true
   },
   {
     id: "pub-conf-1",
     year: 2026,
-    title: "[Conference Presentation / Oral Contribution Title]",
-    authors: "Author 1, Author 2, et al. (WIDE Consortium)",
-    venue: "Conference Name (e.g. European Materials Research Society / EU PVSEC) · City, Country",
+    title: "Low-Temperature Atomic Layer Deposition of Vanadium-Doped Zinc Oxide Films for Next-Generation Thin-Film Photovoltaics",
+    authors: "Pau Estarlich, Gustavo Álvarez-Suárez, José Miguel Asensi, Sergi Plana-Ruiz, Juan de Dios Castillo, Cristóbal Voz, Joaquim Puigdollers, Gerard Masmitjà",
+    venue: "The 9th World Conference on Photovoltaic Energy Conversion (WCPEC-9) · Daejeon, South Korea · Poster 4-3-BP-25 · 17 November 2026",
     type: "conference",
-    doi: "10.xxxx/conf.wide.2026.xxxxx",
+    url: "https://wcpec-9.com/en/main",
     highlight: true
   },
   {

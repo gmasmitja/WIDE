@@ -15,7 +15,8 @@ export const PublicationsSection: React.FC = () => {
     : publications.filter(p => p.type === activeFilter);
 
   const handleCopyCitation = (pub: Publication) => {
-    const citation = `${pub.authors} (${pub.year}). ${pub.title}. ${pub.venue}. DOI: ${pub.doi || 'N/A'}`;
+    const refPart = pub.doi ? `DOI: ${pub.doi}` : pub.url ? pub.url : 'N/A';
+    const citation = `${pub.authors} (${pub.year}). ${pub.title}. ${pub.venue}. ${refPart}`;
     navigator.clipboard.writeText(citation);
     setCopiedId(pub.id);
     setTimeout(() => setCopiedId(null), 2000);
@@ -151,11 +152,33 @@ export const PublicationsSection: React.FC = () => {
                     )}
                   </button>
 
-                  {pub.doi && (
-                    <div className="inline-flex items-center gap-1 text-xs font-mono text-slate-400 bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-lg">
-                      <span>DOI: {pub.doi}</span>
-                    </div>
-                  )}
+                  {pub.doi ? (
+                    pub.url ? (
+                      <a
+                        href={pub.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-mono text-indigo-700 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1 rounded-lg transition-colors"
+                      >
+                        <span>DOI: {pub.doi}</span>
+                        <ExternalLink className="w-3 h-3 shrink-0" />
+                      </a>
+                    ) : (
+                      <div className="inline-flex items-center gap-1 text-xs font-mono text-slate-400 bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-lg">
+                        <span>DOI: {pub.doi}</span>
+                      </div>
+                    )
+                  ) : pub.url ? (
+                    <a
+                      href={pub.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-lg transition-colors"
+                    >
+                      <span>{isJournal ? 'View Publication' : 'Conference Website'}</span>
+                      <ExternalLink className="w-3 h-3 shrink-0" />
+                    </a>
+                  ) : null}
                 </div>
               </div>
             );
